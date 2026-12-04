@@ -16,7 +16,7 @@
 
 ### 👋 Hey there!
 
-I'm a **remote Full-Stack Engineer** based in Kampala, Uganda, working with teams and clients worldwide. I'm driven by the challenge of solving real-world problems through technology. I enjoy turning complicated ideas into simple, fast software that people use every day: a hotel SaaS that sells through WhatsApp, a family social app on Google Play, a client site with its own admin.
+I'm a **remote Full-Stack Engineer** based in Kampala, Uganda, working with teams and clients worldwide. I'm driven by the challenge of solving real-world problems through technology. I enjoy turning complicated ideas into simple, fast software that people use every day: a hotel SaaS that sells through WhatsApp and a client site with its own admin.
 
 - 🤖 **What I'm leveling up on:** Deep-diving into **AI Engineering** fine-tuning local LLMs, prompt engineering, and building FastAPI-powered AI microservices.
 - 🛠️ **What I love working on:** Simplifying complex ideas, distributed systems, event-driven architectures, clean UI/UX, and high-throughput backends.
@@ -32,7 +32,8 @@ I'm a **remote Full-Stack Engineer** based in Kampala, Uganda, working with team
 |---|---|---|
 | **[Hoscover](https://www.hoscover.com)** | SaaS for hotels: upselling offers and WhatsApp guest campaigns, driven by stay data from the hotel's PMS | CTO: architecture, web app, API, data model, integrations, production |
 | **[Eyal Junub](https://www.eyaljunub.com)** | Website and admin for a study-abroad, visa and trade company in Juba and Istanbul | Designed and built it for the client, end to end |
-| **[Biokeeper](https://play.google.com/store/apps/details?id=com.biokeeper)** | A social app for families on Google Play: posts, feeds, polls, group chats, events | Backend on the NestJS API: reposting, poll expiry, Azure Blob Storage |
+
+**Company work:** backend developer on [Biokeeper](https://play.google.com/store/apps/details?id=com.biokeeper), a family social app on Google Play. On its NestJS API I built post reposting, reworked poll expiry and moved file storage to Azure Blob Storage.
 
 #### 🧰 Open source
 
