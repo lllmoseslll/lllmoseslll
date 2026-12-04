@@ -93,7 +93,7 @@ The code for the products is private. The write-ups are on [mosespeter.com/proje
 ### ⚡ Activity & Metrics
 
 <div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=lllmoseslll&theme=react-dark&hide_border=true&area=true" width="100%" />
+  <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=lllmoseslll&theme=react-dark&hide_border=true&area=true" width="100%" />
 </div>
 
 ---
