@@ -1,15 +1,82 @@
 name: Generate Snake Animation
 
+# Builds the contribution snake and the activity graph, then publishes both to
+# the `output` branch in one push. They share one workflow on purpose: the push
+# step replaces the whole branch with the contents of dist/, so two workflows
+# pushing to `output` would delete each other's files.
+
 on:
   schedule:
     - cron: "0 0 * * *" # Runs daily at midnight
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   generate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # The graph is rendered here, from the owner's fork of
+      # github-readme-activity-graph, instead of by a shared hosted instance
+      # (which can be rate limited or slow, and GitHub's image proxy gives up
+      # on slow images). The built-in GITHUB_TOKEN is enough to read public
+      # contribution data, so no personal access token is needed.
+      - name: Check out the activity graph renderer
+        uses: actions/checkout@v4
+        with:
+          repository: lllmoseslll/github-readme-activity-graph
+          ref: ac2deae3056472010f5bf38906287edaa84b97d5
+          path: graph-src
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: graph-src/package-lock.json
+
+      - name: Check GITHUB_TOKEN can read contributions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api graphql -f query='query { user(login: "lllmoseslll") { contributionsCollection { contributionCalendar { totalContributions } } } }'
+
+      - name: Generate activity-graph.svg
+        id: graph
+        continue-on-error: true
+        working-directory: graph-src
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PORT: "5100"
+        run: |
+          npm ci
+          mkdir -p ../dist
+          npx ts-node src/main.ts &
+          server_pid=$!
+          trap 'kill $server_pid' EXIT
+          for i in $(seq 1 30); do
+            curl -sf -o /dev/null http://localhost:5100/ && break
+            sleep 1
+          done
+          curl -sf "http://localhost:5100/graph?username=lllmoseslll&theme=react-dark&hide_border=true&area=true" -o ../dist/activity-graph.svg
+          grep -q '<svg' ../dist/activity-graph.svg
+          if grep -q -E "rate limit|Can't fetch|Something unexpected" ../dist/activity-graph.svg; then
+            echo "The renderer returned an error image:"
+            head -c 600 ../dist/activity-graph.svg
+            exit 1
+          fi
+
+      # If the graph could not be rendered, keep the one already published so
+      # the push below does not remove it.
+      - name: Keep the previous activity graph on failure
+        if: steps.graph.outcome == 'failure'
+        run: |
+          mkdir -p dist
+          curl -sf -o dist/activity-graph.svg "https://raw.githubusercontent.com/${{ github.repository }}/output/activity-graph.svg" || rm -f dist/activity-graph.svg
+          echo "::warning::Activity graph generation failed; kept the previous one if there was one."
+
       - name: Generate github-contribution-grid-snake.svg
         uses: Platane/snk@v3
         with:
@@ -20,7 +87,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Push snake animation to output branch
+      - name: Push snake animation and activity graph to output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
