@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&pause=1000&color=A0E0EF&center=true&vCenter=true&width=600&lines=Hi+%F0%9F%90%8B%2C+I'm+Moses+Peter;Full-Stack+Engineer;AI+Innovator+%26+Systems+Architect;React+Native+%26+Microservices" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&pause=1000&color=A0E0EF&center=true&vCenter=true&width=600&lines=Hi+%F0%9F%90%8B%2C+I'm+Moses+Peter;Remote+Full-Stack+Engineer;AI+Innovator+%26+Systems+Architect;React+Native+%26+Microservices" alt="Typing SVG" />
 
   <p>
     <a href="https://mosespeter.com"><img src="https://img.shields.io/badge/Website-mosespeter.com-1B365D?style=for-the-badge&logo=google-chrome&logoColor=white" /></a>
@@ -16,13 +16,32 @@
 
 ### 👋 Hey there!
 
-I'm a **Full-Stack Engineer** driven by the challenge of solving real-world problems through technology. I enjoy taking complicated ideas and transforming them into intuitive, high-performance software. Whether it's creating scalable backend services, delivering seamless mobile experiences, or developing AI-powered applications, I believe the best software is software that makes a genuine difference.
+I'm a **remote Full-Stack Engineer** based in Kampala, Uganda, working with teams and clients worldwide. I'm driven by the challenge of solving real-world problems through technology. I enjoy turning complicated ideas into simple, fast software that people use every day: a hotel SaaS that sells through WhatsApp, a family social app on Google Play, a client site with its own admin.
 
 - 🤖 **What I'm leveling up on:** Deep-diving into **AI Engineering** fine-tuning local LLMs, prompt engineering, and building FastAPI-powered AI microservices.
 - 🛠️ **What I love working on:** Simplifying complex ideas, distributed systems, event-driven architectures, clean UI/UX, and high-throughput backends.
 - 🌐 **Portfolio & Playground:** Check out my work at **[mosespeter.com](https://mosespeter.com)**
 - 💬 **Let's talk about:** Python, Spring Boot, React Native, microservices, or local AI model optimization.
 - 🗣️ **Languages:** English *(Fluent)* | Arabic *(Fluent)*
+
+---
+
+### 🚀 What I've shipped
+
+| Project | What it is | My part |
+|---|---|---|
+| **[Hoscover](https://www.hoscover.com)** | SaaS for hotels: upselling offers and WhatsApp guest campaigns, driven by stay data from the hotel's PMS | CTO: architecture, web app, API, data model, integrations, production |
+| **[Eyal Junub](https://www.eyaljunub.com)** | Website and admin for a study-abroad, visa and trade company in Juba and Istanbul | Designed and built it for the client, end to end |
+| **[Biokeeper](https://play.google.com/store/apps/details?id=com.biokeeper)** | A social app for families on Google Play: posts, feeds, polls, group chats, events | Backend on the NestJS API: reposting, poll expiry, Azure Blob Storage |
+
+#### 🧰 Open source
+
+- **[implementation-plan](https://github.com/lllmoseslll/claude-implementation-plan-skill)**: an AI coding agent skill that turns one ticket into a researched, verifiable implementation plan before any code is written.
+- **[report](https://github.com/lllmoseslll/claude-report-skill)**: an AI coding agent skill that keeps a work log as you build and turns it into weekly, monthly or all-time progress reports (Markdown and Word).
+
+Both work with Claude Code, OpenAI Codex, Cursor, GitHub Copilot and Gemini CLI.
+
+The code for the products is private. The write-ups are on [mosespeter.com/projects](https://mosespeter.com/projects).
 
 ---
 
