@@ -30,7 +30,7 @@ I'm a **remote Full-Stack Engineer** based in Kampala, Uganda, working with team
 
 | Project | What it is | My part |
 |---|---|---|
-| **[Hoscover](https://www.hoscover.com)** | SaaS for hotels: upselling offers and WhatsApp guest campaigns, driven by stay data from the hotel's PMS | CTO: architecture, web app, API, data model, integrations, production |
+| **[Hoscover](https://www.hoscover.com)** | SaaS for hotels: upselling offers and WhatsApp guest campaigns, driven by stay data from the hotel's PMS | Lead Developer: architecture, web app, API, data model, integrations, production |
 | **[Eyal Junub](https://www.eyaljunub.com)** | Website and admin for a study-abroad, visa and trade company in Juba and Istanbul | Designed and built it for the client, end to end |
 
 **Company work:** backend developer on [Biokeeper](https://play.google.com/store/apps/details?id=com.biokeeper), a family social app on Google Play. On its NestJS API I built post reposting, reworked poll expiry and moved file storage to Azure Blob Storage.
